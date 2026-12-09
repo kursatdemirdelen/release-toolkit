@@ -1,0 +1,11 @@
+{
+  "brand": {
+    "name": "Acme Tasks",
+    "primaryColor": "#6d4aff",
+    "darkColor": "#17123a",
+    "accentColor": "#0fa47f",
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif"
+  },
+  "locale": "en",
+  "releases": { "dir": "examples/en/releases", "outDir": "examples/output" }
+}

@@ -1,0 +1,18 @@
+{
+  "htmlLang": "tr",
+  "releaseChip": "Sürüm {version}",
+  "audiencesEyebrow": "Kim kazanıyor",
+  "audiencesTitle": "Bu sürüm kime ne getiriyor",
+  "featuresEyebrow": "Yeni özellikler",
+  "featuresTitle": "Bu sürümde neler var",
+  "listsEyebrow": "İyileştirmeler ve düzeltmeler",
+  "listsTitle": "Daha sade, daha güvenilir",
+  "improvements": "İyileştirmeler",
+  "fixes": "Düzeltmeler",
+  "nextEyebrow": "Sırada ne var",
+  "nextTitle": "Sonraki sürüm ve yayın sırası",
+  "rolloutEyebrow": "Yayın sırası",
+  "rolloutTitle": "Nasıl yayına alınır",
+  "footerLeft": "{brand} · Sürüm {version} sürüm notu",
+  "titleTag": "{brand} sürüm {version}"
+}

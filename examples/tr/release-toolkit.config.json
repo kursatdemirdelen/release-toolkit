@@ -1,0 +1,11 @@
+{
+  "brand": {
+    "name": "Acme Tasks",
+    "primaryColor": "#0e7c86",
+    "darkColor": "#0a2a2f",
+    "accentColor": "#e0902b",
+    "fontFamily": "\"Segoe UI\", Arial, sans-serif"
+  },
+  "locale": "tr",
+  "releases": { "dir": "examples/tr/releases", "outDir": "examples/output", "fileName": "{brand}-Surum-{version}.pdf" }
+}

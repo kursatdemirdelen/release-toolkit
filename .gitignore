@@ -1,0 +1,4 @@
+node_modules/
+.release-toolkit/
+*.log
+.DS_Store

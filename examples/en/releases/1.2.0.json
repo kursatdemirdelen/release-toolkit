@@ -1,0 +1,64 @@
+{
+  "version": "1.2.0",
+  "date": "March 2027",
+  "subtitle": "Web app and mobile apps together",
+  "title": "Plan the week in one place",
+  "lead": "Acme Tasks 1.2 adds a weekly planner, shared checklists and a calmer inbox, and fixes the sync delays some teams noticed in February.",
+  "stats": [
+    { "auto": "features", "label": "new features" },
+    { "value": "2x", "label": "faster sync" },
+    { "auto": "improvements", "label": "improvements" },
+    { "auto": "fixes", "label": "fixes" }
+  ],
+  "audiences": [
+    {
+      "title": "Team members",
+      "items": ["Drag tasks onto a weekly planner", "Tick off shared checklists together", "See only what is due today in the inbox"]
+    },
+    {
+      "title": "Team leads",
+      "items": ["Workload view per person", "Recurring task templates", "Weekly summary by e-mail"]
+    },
+    {
+      "title": "Admins",
+      "items": ["Single sign-on setup guide in settings", "Export of all projects as CSV", "Clearer audit trail of changes"]
+    }
+  ],
+  "features": [
+    {
+      "title": "Weekly planner",
+      "description": "A new board shows the whole week at a glance and lets you move work between days.",
+      "tag": "New",
+      "bullets": ["Drag and drop between days", "Daily capacity indicator", "Mobile view with swipe between days", "Keyboard shortcuts for planning"]
+    },
+    {
+      "title": "Shared checklists",
+      "description": "Break a task into steps that several people can tick off at the same time.",
+      "bullets": ["Live updates for everyone", "Assign a step to a person", "Turn a step into its own task", "Progress shown on the task card"]
+    },
+    {
+      "title": "Calmer inbox",
+      "description": "Notifications are grouped by project and can be silenced for a while.",
+      "tag": "Beta",
+      "bullets": ["Group by project", "Snooze for one hour or a day", "Digest at a time you choose", "One tap to mark all as read"]
+    }
+  ],
+  "improvements": [
+    { "text": "Search finds tasks by assignee and due date", "note": "Use the filter chips under the search box" },
+    { "text": "Dark mode follows the system setting" },
+    { "text": "Faster opening of large projects" },
+    { "text": "Clearer empty states with a suggested first step" }
+  ],
+  "fixes": [
+    { "text": "Tasks no longer appear twice after a slow connection" },
+    { "text": "Due dates keep the right day across time zones" },
+    { "text": "Attachments over 20 MB show a clear message instead of failing silently" }
+  ],
+  "next": {
+    "label": "Coming in 1.3",
+    "title": "Time tracking",
+    "text": "Start a timer on any task and see where the week went. A first look is planned for the next minor release."
+  },
+  "rollout": ["Update the server first", "Release the web app", "Publish the mobile apps", "Send the release notes to team leads"],
+  "footerRight": "Web 1.2.0 · Mobile 1.2.0"
+}

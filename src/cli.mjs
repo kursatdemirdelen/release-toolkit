@@ -1,0 +1,83 @@
+import { parseArgs } from './args.mjs';
+import { initProject } from './init.mjs';
+import { loadConfig } from './pdf/config.mjs';
+import { buildReleasePdf, readReleaseContent } from './pdf/render.mjs';
+import { takeScreenshot } from './shot/ui-shot.mjs';
+
+export const HELP = `release-toolkit
+
+Usage:
+  release-toolkit pdf <version> [--locale en|tr|file] [--config file] [--out file]
+      Build <releases.dir>/<version>.json into an A4 PDF.
+  release-toolkit validate <version> [--config file]
+      Check the content file without rendering.
+  release-toolkit init [--lang en|tr] [--skills-dir dir] [--force]
+      Copy the Claude Code skills into .claude/skills and write release-toolkit.config.json.
+  release-toolkit shot <path> <label> [--base-url url] [--storage-state file] [--mobile] [--full]
+                       [--out-dir dir] [--channel chrome] [--login-path /login]
+      Take a before/after screenshot of a running app.
+`;
+
+/** @param {string[]} argv */
+export const main = async (argv) => {
+  const [command, ...rest] = argv;
+  switch (command) {
+    case 'pdf': {
+      const { positionals, flags } = parseArgs(rest, { values: ['locale', 'config', 'out'] });
+      const file = await buildReleasePdf(positionals[0], {
+        configPath: /** @type {string | undefined} */ (flags.config),
+        locale: /** @type {string | undefined} */ (flags.locale),
+        outFile: /** @type {string | undefined} */ (flags.out),
+      });
+      console.log(`PDF ready: ${file}`);
+      return;
+    }
+    case 'validate': {
+      const { positionals, flags } = parseArgs(rest, { values: ['config'] });
+      const config = loadConfig({ path: /** @type {string | undefined} */ (flags.config) });
+      const { source } = readReleaseContent(positionals[0], { config, cwd: process.cwd() });
+      console.log(`OK: ${source}`);
+      return;
+    }
+    case 'init': {
+      const { flags } = parseArgs(rest, { booleans: ['force'], values: ['lang', 'skills-dir'] });
+      const { written, skipped } = initProject({
+        lang: /** @type {string | undefined} */ (flags.lang),
+        skillsDir: /** @type {string | undefined} */ (flags['skills-dir']),
+        force: Boolean(flags.force),
+      });
+      written.forEach((file) => console.log(`wrote   ${file}`));
+      skipped.forEach((file) => console.log(`exists  ${file} (use --force to overwrite)`));
+      return;
+    }
+    case 'shot': {
+      const { positionals, flags } = parseArgs(rest, {
+        booleans: ['mobile', 'full'],
+        values: ['base-url', 'storage-state', 'out-dir', 'channel', 'login-path'],
+      });
+      const [path, label] = positionals;
+      if (!path || !label) throw new Error('Usage: release-toolkit shot <path> <label> [options]');
+      const file = await takeScreenshot({
+        path,
+        label,
+        baseUrl: /** @type {string | undefined} */ (flags['base-url']),
+        storageState: /** @type {string | undefined} */ (flags['storage-state']),
+        outDir: /** @type {string | undefined} */ (flags['out-dir']),
+        channel: /** @type {string | undefined} */ (flags.channel),
+        loginPath: /** @type {string | undefined} */ (flags['login-path']),
+        mobile: Boolean(flags.mobile),
+        full: Boolean(flags.full),
+      });
+      console.log(file);
+      return;
+    }
+    case undefined:
+    case '--help':
+    case '-h':
+    case 'help':
+      console.log(HELP);
+      return;
+    default:
+      throw new Error(`Unknown command "${command}"\n\n${HELP}`);
+  }
+};

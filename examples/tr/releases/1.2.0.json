@@ -1,0 +1,64 @@
+{
+  "version": "1.2.0",
+  "date": "Mart 2027",
+  "subtitle": "Web uygulaması ve mobil uygulamalar birlikte",
+  "title": "Haftanızı tek yerden planlayın",
+  "lead": "Acme Tasks 1.2 haftalık planlayıcı, ortak kontrol listeleri ve daha sakin bir gelen kutusu getiriyor; şubatta bazı ekiplerin fark ettiği eşitleme gecikmelerini de gideriyor.",
+  "stats": [
+    { "auto": "features", "label": "yeni özellik" },
+    { "value": "2 kat", "label": "hızlı eşitleme" },
+    { "auto": "improvements", "label": "iyileştirme" },
+    { "auto": "fixes", "label": "düzeltme" }
+  ],
+  "audiences": [
+    {
+      "title": "Ekip üyeleri",
+      "items": ["Görevleri haftalık planlayıcıya sürükleyin", "Ortak kontrol listelerini birlikte işaretleyin", "Gelen kutusunda yalnızca bugün bitenleri görün"]
+    },
+    {
+      "title": "Ekip liderleri",
+      "items": ["Kişi başına iş yükü görünümü", "Tekrarlayan görev şablonları", "E-postayla haftalık özet"]
+    },
+    {
+      "title": "Yöneticiler",
+      "items": ["Ayarlarda tek oturum açma kurulum rehberi", "Tüm projeleri CSV olarak dışa aktarma", "Değişikliklerin daha net kaydı"]
+    }
+  ],
+  "features": [
+    {
+      "title": "Haftalık planlayıcı",
+      "description": "Yeni pano haftanın tamamını tek bakışta gösterir ve işleri günler arasında taşımanızı sağlar.",
+      "tag": "Yeni",
+      "bullets": ["Günler arasında sürükle ve bırak", "Günlük kapasite göstergesi", "Mobilde günler arasında kaydırma", "Planlama için klavye kısayolları"]
+    },
+    {
+      "title": "Ortak kontrol listeleri",
+      "description": "Bir görevi, birden çok kişinin aynı anda işaretleyebildiği adımlara bölün.",
+      "bullets": ["Herkes için anlık güncelleme", "Adımı bir kişiye atama", "Adımı ayrı göreve dönüştürme", "İlerleme görev kartında görünür"]
+    },
+    {
+      "title": "Daha sakin gelen kutusu",
+      "description": "Bildirimler projeye göre gruplanır ve bir süreliğine susturulabilir.",
+      "tag": "Beta",
+      "bullets": ["Projeye göre gruplama", "Bir saat ya da bir gün erteleme", "Seçtiğiniz saatte özet", "Tek dokunuşla hepsini okundu yap"]
+    }
+  ],
+  "improvements": [
+    { "text": "Arama, görevleri atanan kişiye ve tarihe göre bulur", "note": "Arama kutusunun altındaki filtre etiketlerini kullanın" },
+    { "text": "Koyu tema sistem ayarını izler" },
+    { "text": "Büyük projeler daha hızlı açılır" },
+    { "text": "Boş ekranlar ilk adımı önerir" }
+  ],
+  "fixes": [
+    { "text": "Yavaş bağlantıdan sonra görevler iki kez görünmüyor" },
+    { "text": "Bitiş tarihleri saat dilimleri arasında doğru günü koruyor" },
+    { "text": "20 MB üstü ekler sessizce başarısız olmak yerine net bir mesaj gösteriyor" }
+  ],
+  "next": {
+    "label": "1.3'te geliyor",
+    "title": "Zaman takibi",
+    "text": "Herhangi bir görevde sayaç başlatın ve haftanın nereye gittiğini görün. İlk bakış bir sonraki küçük sürüm için planlanıyor."
+  },
+  "rollout": ["Önce sunucuyu güncelleyin", "Web uygulamasını yayınlayın", "Mobil uygulamaları yayınlayın", "Sürüm notunu ekip liderlerine gönderin"],
+  "footerRight": "Web 1.2.0 · Mobil 1.2.0"
+}

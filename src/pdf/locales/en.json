@@ -1,0 +1,18 @@
+{
+  "htmlLang": "en",
+  "releaseChip": "Release {version}",
+  "audiencesEyebrow": "Who benefits",
+  "audiencesTitle": "What this release brings to each group",
+  "featuresEyebrow": "New features",
+  "featuresTitle": "What is new in this release",
+  "listsEyebrow": "Improvements and fixes",
+  "listsTitle": "Simpler and more reliable",
+  "improvements": "Improvements",
+  "fixes": "Fixes",
+  "nextEyebrow": "What is next",
+  "nextTitle": "Next release and rollout order",
+  "rolloutEyebrow": "Rollout order",
+  "rolloutTitle": "How it goes live",
+  "footerLeft": "{brand} · Release {version} notes",
+  "titleTag": "{brand} release {version}"
+}

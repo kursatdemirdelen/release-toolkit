@@ -1,0 +1,33 @@
+{
+  "name": "release-toolkit",
+  "version": "0.1.0",
+  "description": "Release-note PDFs from JSON, Claude Code release skills and small dev helpers.",
+  "keywords": ["release-notes", "pdf", "changelog", "claude-code", "skills", "playwright"],
+  "license": "MIT",
+  "author": "Kürşat Demirdelen",
+  "type": "module",
+  "bin": {
+    "release-toolkit": "bin/release-toolkit.mjs"
+  },
+  "files": ["bin", "src", "skills", "examples", "docs/content-schema.md"],
+  "engines": {
+    "node": ">=22.2"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "example:pdf": "node bin/release-toolkit.mjs pdf 1.2.0 --config examples/en/release-toolkit.config.json && node bin/release-toolkit.mjs pdf 1.2.0 --config examples/tr/release-toolkit.config.json"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
