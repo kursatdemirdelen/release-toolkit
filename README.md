@@ -25,7 +25,7 @@ The PDFs are in [`examples/output`](examples/output); the content is entirely fi
 Requires Node.js 22.2 or newer.
 
 ```bash
-npm install --save-dev github:<owner>/release-toolkit   # until it is on npm
+npm install --save-dev github:kursatdemirdelen/release-toolkit   # until it is on npm
 npx playwright install chromium                          # once, for PDF and screenshots
 npx release-toolkit init --lang en                       # skills + release-toolkit.config.json
 ```
@@ -41,7 +41,7 @@ npx release-toolkit pdf 1.0.0 --locale tr
 Try the bundled examples without installing anything into a project:
 
 ```bash
-git clone https://github.com/<owner>/release-toolkit && cd release-toolkit
+git clone https://github.com/kursatdemirdelen/release-toolkit && cd release-toolkit
 npm install && npx playwright install chromium
 npm run example:pdf
 ```
