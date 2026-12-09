@@ -1,8 +1,15 @@
+import { relative } from 'node:path';
 import { parseArgs } from './args.mjs';
 import { initProject } from './init.mjs';
 import { loadConfig } from './pdf/config.mjs';
 import { buildReleasePdf, readReleaseContent } from './pdf/render.mjs';
 import { takeScreenshot } from './shot/ui-shot.mjs';
+
+/** Path relative to the working directory when it lies inside it, otherwise unchanged. */
+export const displayPath = (file, cwd = process.cwd()) => {
+  const rel = relative(cwd, file);
+  return rel === '' || rel.startsWith('..') || /^[A-Za-z]:/.test(rel) ? file : rel.split(/[\\/]/).join('/');
+};
 
 export const HELP = `release-toolkit
 
@@ -29,14 +36,14 @@ export const main = async (argv) => {
         locale: /** @type {string | undefined} */ (flags.locale),
         outFile: /** @type {string | undefined} */ (flags.out),
       });
-      console.log(`PDF ready: ${file}`);
+      console.log(`PDF ready: ${displayPath(file)}`);
       return;
     }
     case 'validate': {
       const { positionals, flags } = parseArgs(rest, { values: ['config'] });
       const config = loadConfig({ path: /** @type {string | undefined} */ (flags.config) });
       const { source } = readReleaseContent(positionals[0], { config, cwd: process.cwd() });
-      console.log(`OK: ${source}`);
+      console.log(`OK: ${displayPath(source)}`);
       return;
     }
     case 'init': {
@@ -46,8 +53,8 @@ export const main = async (argv) => {
         skillsDir: /** @type {string | undefined} */ (flags['skills-dir']),
         force: Boolean(flags.force),
       });
-      written.forEach((file) => console.log(`wrote   ${file}`));
-      skipped.forEach((file) => console.log(`exists  ${file} (use --force to overwrite)`));
+      written.forEach((file) => console.log(`wrote   ${displayPath(file)}`));
+      skipped.forEach((file) => console.log(`exists  ${displayPath(file)} (use --force to overwrite)`));
       return;
     }
     case 'shot': {
@@ -68,7 +75,7 @@ export const main = async (argv) => {
         mobile: Boolean(flags.mobile),
         full: Boolean(flags.full),
       });
-      console.log(file);
+      console.log(displayPath(file));
       return;
     }
     case undefined:

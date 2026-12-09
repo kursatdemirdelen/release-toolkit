@@ -17,7 +17,7 @@ describe('initProject', () => {
   it.each(['en', 'tr'])('copies the %s skills and writes a config', (lang: string) => {
     const { written, skipped } = initProject({ cwd: dir, lang });
     expect(skipped).toEqual([]);
-    expect(written).toHaveLength(4);
+    expect(written).toHaveLength(5);
     for (const skill of ['release', 'sync-branches', 'ship-dev']) {
       const text = readFileSync(join(dir, '.claude/skills', skill, 'SKILL.md'), 'utf8');
       expect(text).toMatch(new RegExp(`^---\\nname: ${skill}\\n`));
