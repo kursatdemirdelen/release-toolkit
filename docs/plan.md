@@ -49,7 +49,7 @@ test/*.test.ts
 - [x] Shot script and seed helpers + tests
 - [x] README, LICENSE, CONTRIBUTING, CHANGELOG, .gitignore
 - [x] Privacy scan, verify (type-check, lint, test), commits
-- [ ] Ask the owner before creating the GitHub repo or pushing
+- [x] Ask the owner before creating the GitHub repo or pushing (approved, repo published)
 
 ## Decisions
 
@@ -66,3 +66,15 @@ test/*.test.ts
 - The source `seed/api.mjs`, `data.mjs`, `scenarios`, `session.mjs`, `index.mjs` and `config.mjs` (API client, domain matrix, credentials) are not ported; only generic parts became `src/helpers`.
 - The source PDF helper did not escape parentheses (`'\$1'` string bug); fixed and now tested.
 - Added `validate` command and `labels` override beyond the original scope.
+
+## Phase 2: polish after publishing
+
+Scope kept small on purpose; features wait for real feedback.
+
+- [x] End-to-end trial in a throw-away project with a local bare remote: `init`, `validate`, `pdf`, then the git commands of `release` (prepare/publish) and `sync-branches`, and the push check of `ship-dev`. Found one real problem: generated PDFs showed up as untracked and would trip the skills' clean-tree check. Fixed: `init` now adds `.release-toolkit/` to `.gitignore`. `gh` steps (PR, Release) were not exercised.
+- [x] GitHub Actions CI (type-check, lint, tests with Chromium) and README badges
+- [x] Social preview image `docs/images/social-preview.png` (1280x640); GitHub has no API for setting it, so it is uploaded by hand in Settings
+- [x] README demo GIF (`docs/images/demo.gif`, illustrative terminal recording rendered from the real command output)
+- [x] CLI prints relative paths (also keeps local paths out of the GIF and screenshots)
+
+Not planned for now: new locales or templates, web UI, npm publishing; revisit when issues ask for them.

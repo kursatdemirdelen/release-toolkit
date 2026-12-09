@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- `init` adds `.release-toolkit/` to `.gitignore` so the skills' clean-tree check is not tripped by generated PDFs
+- CLI prints paths relative to the working directory
+- GitHub Actions CI (type-check, lint, tests), demo GIF and social preview image
+
 ## 0.1.0
 
 - Release-note PDF generator: JSON content, English and Turkish locales, configurable brand colors, name and font

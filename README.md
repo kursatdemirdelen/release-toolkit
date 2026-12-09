@@ -1,5 +1,10 @@
 # release-toolkit
 
+[![CI](https://github.com/kursatdemirdelen/release-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/kursatdemirdelen/release-toolkit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+![init, validate and pdf in a terminal](docs/images/demo.gif)
+
 Release-note PDFs from JSON, Claude Code skills for a dev → main release flow, and a few small dev helpers. Project-independent, configured with one JSON file.
 
 | Part | What you get |
@@ -27,7 +32,7 @@ Requires Node.js 22.2 or newer.
 ```bash
 npm install --save-dev github:kursatdemirdelen/release-toolkit   # until it is on npm
 npx playwright install chromium                          # once, for PDF and screenshots
-npx release-toolkit init --lang en                       # skills + release-toolkit.config.json
+npx release-toolkit init --lang en                       # skills, release-toolkit.config.json, .gitignore entry
 ```
 
 Write `docs/releases/1.0.0.json` (copy [`examples/en/releases/1.2.0.json`](examples/en/releases/1.2.0.json)), then:
