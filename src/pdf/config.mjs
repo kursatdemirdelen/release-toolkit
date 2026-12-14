@@ -6,7 +6,7 @@ export const CONFIG_FILE = 'release-toolkit.config.json';
 
 /**
  * @typedef {object} ToolkitConfig
- * @property {{ name: string, primaryColor: string, darkColor: string, accentColor: string, fontFamily: string, fontCssFile: string }} brand
+ * @property {{ name: string, primaryColor: string, darkColor: string, accentColor: string, fontFamily: string, fontCssFile: string, logo: string }} brand
  * @property {string} locale  Built-in code ("en", "tr") or path to a locale JSON file
  * @property {{ dir: string, outDir: string, fileName: string }} releases
  * @property {{ devBranch: string, mainBranch: string, tagFormat: string, mergeStrategy: string, commitRules: string[] }} git
@@ -24,6 +24,7 @@ export const DEFAULT_CONFIG = {
     accentColor: '#10a37f',
     fontFamily: '"Segoe UI", "Inter", Arial, sans-serif',
     fontCssFile: '',
+    logo: '',
   },
   locale: 'en',
   releases: {
@@ -71,6 +72,7 @@ export const validateConfig = (config) => {
   if (typeof config.brand?.name !== 'string' || config.brand.name.trim() === '') {
     errors.push('brand.name must not be empty');
   }
+  if (typeof config.brand?.logo !== 'string') errors.push('brand.logo must be a file path');
   if (!config.releases?.fileName?.includes('{version}')) errors.push('releases.fileName must contain {version}');
   if (!config.git?.tagFormat?.includes('{version}')) errors.push('git.tagFormat must contain {version}');
   if (config.compat?.enabled && !config.compat.repo) errors.push('compat.repo is required when compat.enabled is true');

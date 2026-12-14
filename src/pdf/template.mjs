@@ -128,6 +128,7 @@ const renderStyle = (brand) => `
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { font-family: ${brand.fontFamily}; color: var(--ink); font-size: 10.5px; line-height: 1.45; }
   .hero { background: var(--dark); color: #fff; padding: 28px 40px 24px; }
+  .logo { display: block; max-height: 34px; max-width: 170px; margin-bottom: 18px; }
   .chips { display: flex; gap: 8px; align-items: center; font-size: 9px; }
   .chip { padding: 5px 12px; border-radius: 99px; font-weight: 600; }
   .chip.primary { background: var(--primary); }
@@ -185,9 +186,9 @@ const resolveLabels = (data, locale) => ({ ...locale, ...(data.labels ?? {}) });
 
 /**
  * @param {any} data  Release content (see docs/content-schema.md)
- * @param {{ config?: import('./config.mjs').ToolkitConfig, locale?: Record<string, string>, extraCss?: string }} [options]
+ * @param {{ config?: import('./config.mjs').ToolkitConfig, locale?: Record<string, string>, extraCss?: string, logo?: string }} [options]  `logo` is a data URI
  */
-export const renderReleaseHtml = (data, { config = DEFAULT_CONFIG, locale = loadLocale('en'), extraCss = '' } = {}) => {
+export const renderReleaseHtml = (data, { config = DEFAULT_CONFIG, locale = loadLocale('en'), extraCss = '', logo = '' } = {}) => {
   const errors = validateRelease(data);
   if (errors.length) throw new Error(`Invalid release data:\n- ${errors.join('\n- ')}`);
 
@@ -203,6 +204,7 @@ export const renderReleaseHtml = (data, { config = DEFAULT_CONFIG, locale = load
 </head>
 <body>
   <div class="hero">
+    ${logo ? `<img class="logo" src="${escapeHtml(logo)}" alt="${escapeHtml(brand.name)}">` : ''}
     <div class="chips"><span class="chip primary">${escapeHtml(fill(t.releaseChip, { version: data.version }))}</span><span class="chip line">${escapeHtml(data.date)}</span><span class="sub">${escapeHtml(data.subtitle)}</span></div>
     <h1>${escapeHtml(data.title)}</h1>
     <p class="lead">${escapeHtml(data.lead)}</p>

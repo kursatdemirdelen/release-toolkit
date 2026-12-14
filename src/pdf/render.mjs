@@ -1,6 +1,6 @@
 // Turns release content JSON into an A4 PDF with Playwright (Chromium).
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, extname, join, resolve } from 'node:path';
 import { formatFileName, loadConfig } from './config.mjs';
 import { loadLocale } from './locales.mjs';
 import { renderFooter, renderReleaseHtml, validateRelease } from './template.mjs';
@@ -27,6 +27,21 @@ export const readReleaseContent = (version, { config, cwd }) => {
   return { data, source };
 };
 
+const LOGO_TYPES = { '.png': 'image/png', '.svg': 'image/svg+xml' };
+
+/**
+ * Reads `brand.logo` as a data URI, so the page needs no file access.
+ * @returns {string} empty when no logo is configured
+ */
+export const readLogo = (logo, cwd) => {
+  if (!logo) return '';
+  const file = resolve(cwd, logo);
+  const type = LOGO_TYPES[extname(file).toLowerCase()];
+  if (!type) throw new Error(`brand.logo must be a .png or .svg file: ${logo}`);
+  if (!existsSync(file)) throw new Error(`Logo file not found: ${file} (check brand.logo)`);
+  return `data:${type};base64,${readFileSync(file).toString('base64')}`;
+};
+
 /**
  * Builds the PDF for one version.
  * @param {string} version
@@ -39,6 +54,7 @@ export const buildReleasePdf = async (version, { cwd = process.cwd(), configPath
   const labels = loadLocale(locale ?? config.locale, { cwd });
 
   const fontCss = config.brand.fontCssFile ? readFileSync(resolve(cwd, config.brand.fontCssFile), 'utf8') : '';
+  const logo = readLogo(config.brand.logo, cwd);
   const target =
     outFile ??
     join(resolve(cwd, config.releases.outDir), formatFileName(config.releases.fileName, { brand: config.brand.name, version }));
@@ -48,7 +64,7 @@ export const buildReleasePdf = async (version, { cwd = process.cwd(), configPath
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
-    await page.setContent(renderReleaseHtml(data, { config, locale: labels, extraCss: fontCss }), { waitUntil: 'load' });
+    await page.setContent(renderReleaseHtml(data, { config, locale: labels, extraCss: fontCss, logo }), { waitUntil: 'load' });
     await page.pdf({
       path: target,
       preferCSSPageSize: true,

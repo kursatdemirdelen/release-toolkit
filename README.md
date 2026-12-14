@@ -63,7 +63,8 @@ npm run example:pdf
     "darkColor": "#17123a",
     "accentColor": "#0fa47f",
     "fontFamily": "\"Segoe UI\", Arial, sans-serif",
-    "fontCssFile": ""
+    "fontCssFile": "",
+    "logo": ""
   },
   "locale": "en",
   "releases": { "dir": "docs/releases", "outDir": ".release-toolkit", "fileName": "{brand}-Release-{version}.pdf" },

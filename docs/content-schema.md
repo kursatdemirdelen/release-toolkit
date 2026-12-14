@@ -32,6 +32,7 @@ Write in the readers' language: screen names and benefits, no jargon, no commit 
 | Config key | Effect |
 |---|---|
 | `brand.name` | Footer and document title; file name via `{brand}` |
+| `brand.logo` | Optional `.png` or `.svg` shown at the top of the cover, at most 34 × 170 px. The cover is dark, so use a light version |
 | `brand.primaryColor` | Badge, numbers, bullets, tags (hex) |
 | `brand.darkColor` | Cover background (hex) |
 | `brand.accentColor` | Fixes dot (hex) |

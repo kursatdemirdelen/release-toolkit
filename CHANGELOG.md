@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Optional `brand.logo` (PNG or SVG) on the PDF cover
 - `init` writes a sample `1.0.0.json` when the project has no release notes yet
 - `init` prints the next steps (thanks @anushkasingh-commits)
 - `--version` / `-v` flag (thanks @ashenthefox)
