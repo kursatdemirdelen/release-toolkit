@@ -35,7 +35,7 @@ Call the dev branch `DEV` and the main branch `MAIN` below.
 
 5. **Verify.** Run every command in `verify`. If one fails, stop.
 
-6. **Release notes PDF.** Write the content to `<releases.dir>/X.Y.Z.json` (schema and example: `docs/content-schema.md` and `examples/en/releases/1.2.0.json` of release-toolkit) in the users' language: screen names and benefits, no jargon, no commit language, no known gaps up front. Run `npx release-toolkit pdf X.Y.Z`, inspect the PDF page by page (overflow, cut-off content) and send it to the user. Do not continue before the user approves.
+6. **Release notes PDF.** Write the content to `<releases.dir>/X.Y.Z.json` (schema and example: `docs/content-schema.md` and `examples/en/releases/1.2.0.json` of release-toolkit) in the users' language: screen names and benefits, no jargon, no commit language, no known gaps up front. Run `npx @kursatdemirdelen/release-toolkit pdf X.Y.Z`, inspect the PDF page by page (overflow, cut-off content) and send it to the user. Do not continue before the user approves.
    Done when the PDF exists, was sent and approved; the JSON goes into the prepare commit.
 
 7. **Prepare commit.** `npm version X.Y.Z --no-git-tag-version` (package.json and lock file), plus the content JSON, plus the update of `compat.doc` if the compat step is on. Show the diff, get approval, commit with the message `Prepare release X.Y.Z` (apply `git.commitRules`) and `git push origin DEV`.

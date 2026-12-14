@@ -2,6 +2,7 @@
 
 ## 0.1.1
 
+- Package renamed to `@kursatdemirdelen/release-toolkit` (the unscoped name on npm belongs to another project); docs and skills use the scoped name with `npx`
 - `init` adds `.release-toolkit/` to `.gitignore` so the skills' clean-tree check is not tripped by generated PDFs
 - CLI prints paths relative to the working directory
 - GitHub Actions CI (type-check, lint, tests), demo GIF and social preview image

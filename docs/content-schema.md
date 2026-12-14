@@ -17,7 +17,7 @@ Each release is one JSON file: `<releases.dir>/<version>.json` (default `docs/re
 | `footerRight` | text | Right side of the page footer, e.g. `"Web 1.2.0 · Mobile 1.2.0"` |
 | `labels` | object, optional | Overrides single locale strings for this release only |
 
-`npx release-toolkit validate 1.2.0` checks a file without rendering it.
+`npx @kursatdemirdelen/release-toolkit validate 1.2.0` checks a file without rendering it.
 
 ## Writing tips
 
