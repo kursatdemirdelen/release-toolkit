@@ -23,3 +23,31 @@ jobs:
       - run: npm run type-check
       - run: npm run lint
       - run: npm test
+
+  # Follows the README in an empty folder, with the packed package.
+  fresh-install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm pack --pack-destination "$RUNNER_TEMP"
+      - name: Install into an empty project and build a PDF
+        run: |
+          mkdir "$RUNNER_TEMP/app" && cd "$RUNNER_TEMP/app"
+          npm init -y
+          npm install --save-dev ../kursatdemirdelen-release-toolkit-*.tgz
+          if [ "$RUNNER_OS" = "Linux" ]; then deps=--with-deps; else deps=; fi
+          npx --no-install playwright install $deps chromium
+          npx --no-install release-toolkit init --lang en
+          npx --no-install release-toolkit validate 1.0.0
+          npx --no-install release-toolkit pdf 1.0.0
+          test -s .release-toolkit/Your-Product-Release-1.0.0.pdf
