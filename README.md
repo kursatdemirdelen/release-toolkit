@@ -32,15 +32,15 @@ Requires Node.js 22.2 or newer.
 ```bash
 npm install --save-dev github:kursatdemirdelen/release-toolkit   # until it is on npm
 npx playwright install chromium                          # once, for PDF and screenshots
-npx release-toolkit init --lang en                       # skills, release-toolkit.config.json, .gitignore entry
+npx @kursatdemirdelen/release-toolkit init --lang en                       # skills, release-toolkit.config.json, .gitignore entry
 ```
 
 Write `docs/releases/1.0.0.json` (copy [`examples/en/releases/1.2.0.json`](examples/en/releases/1.2.0.json)), then:
 
 ```bash
-npx release-toolkit validate 1.0.0
-npx release-toolkit pdf 1.0.0            # -> .release-toolkit/<Brand>-Release-1.0.0.pdf
-npx release-toolkit pdf 1.0.0 --locale tr
+npx @kursatdemirdelen/release-toolkit validate 1.0.0
+npx @kursatdemirdelen/release-toolkit pdf 1.0.0            # -> .release-toolkit/<Brand>-Release-1.0.0.pdf
+npx @kursatdemirdelen/release-toolkit pdf 1.0.0 --locale tr
 ```
 
 Try the bundled examples without installing anything into a project:
@@ -100,17 +100,17 @@ They need `git`, the [GitHub CLI](https://cli.github.com) (`gh`) and, for PDFs, 
 ## Screenshots
 
 ```bash
-npx release-toolkit shot admin/jobs before --base-url http://localhost:3000
+npx @kursatdemirdelen/release-toolkit shot admin/jobs before --base-url http://localhost:3000
 # ...change the UI...
-npx release-toolkit shot admin/jobs after
-npx release-toolkit shot / before --mobile --storage-state auth/user.json --login-path /login
+npx @kursatdemirdelen/release-toolkit shot admin/jobs after
+npx @kursatdemirdelen/release-toolkit shot / before --mobile --storage-state auth/user.json --login-path /login
 ```
 
 Output: `.release-toolkit/shots/<route>-<label>.png`. Options: `--full` (full page), `--mobile` (390 px, 2x), `--storage-state` (Playwright session file), `--login-path` (fail clearly when redirected to the login page), `--channel chrome` (use installed Chrome).
 
 ## Helpers
 
-Importable from `release-toolkit/src/helpers/*.mjs`: `idempotent` (`ensureByName`, `findByName`, `withPrefix`), `local-guard` (`assertLocalTarget`), `cleanup` (`removeOrArchive`), `mailpit` (`waitForToken`, `extractToken`, `assertMailpitUp`), `pdf` (`minimalPdf`) and `docx` (`minimalDocx`).
+Importable from `@kursatdemirdelen/release-toolkit/src/helpers/*.mjs`: `idempotent` (`ensureByName`, `findByName`, `withPrefix`), `local-guard` (`assertLocalTarget`), `cleanup` (`removeOrArchive`), `mailpit` (`waitForToken`, `extractToken`, `assertMailpitUp`), `pdf` (`minimalPdf`) and `docx` (`minimalDocx`).
 
 ## Development
 

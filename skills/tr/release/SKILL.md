@@ -35,7 +35,7 @@ Aşağıda geliştirme dalına `DEV`, ana dala `MAIN` denir.
 
 5. **Doğrulama.** `verify` içindeki her komutu çalıştır. Biri kırmızıysa dur.
 
-6. **Sürüm notu PDF'i.** İçeriği `<releases.dir>/X.Y.Z.json` olarak yaz (şema: toolkit'in `docs/content-schema.md` dosyası, örnek: `examples/tr/releases/1.2.0.json`): kullanıcı diliyle, ekran adları ve faydalarla; teknik terim ve commit dili yok, bilinen eksikler öne çıkmaz. `npx release-toolkit pdf X.Y.Z --locale tr` çalıştır, PDF'i sayfa sayfa görsel kontrol et (taşma, kesik içerik) ve kullanıcıya dosya olarak gönder. Kullanıcı onaylamadan devam etme.
+6. **Sürüm notu PDF'i.** İçeriği `<releases.dir>/X.Y.Z.json` olarak yaz (şema: toolkit'in `docs/content-schema.md` dosyası, örnek: `examples/tr/releases/1.2.0.json`): kullanıcı diliyle, ekran adları ve faydalarla; teknik terim ve commit dili yok, bilinen eksikler öne çıkmaz. `npx @kursatdemirdelen/release-toolkit pdf X.Y.Z --locale tr` çalıştır, PDF'i sayfa sayfa görsel kontrol et (taşma, kesik içerik) ve kullanıcıya dosya olarak gönder. Kullanıcı onaylamadan devam etme.
    Bitti sayılır: PDF üretildi, gönderildi, onaylandı; JSON hazırlık commit'ine girer.
 
 7. **Hazırlık commit'i.** `npm version X.Y.Z --no-git-tag-version` (package.json ve lock dosyası), içerik JSON'u ve uyum adımı açıksa `compat.doc` güncellemesi. Farkı göster, onay al, `Sürüm X.Y.Z hazırlığı` mesajıyla (`git.commitRules` uygulanarak) commit et ve `git push origin DEV`.
