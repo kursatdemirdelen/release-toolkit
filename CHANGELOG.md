@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- npm page links to the repository, homepage and issue tracker
+- Demo GIF and social preview image show the scoped package name
+
 ## 0.1.1
 
 - Package renamed to `@kursatdemirdelen/release-toolkit` (the unscoped name on npm belongs to another project); docs and skills use the scoped name with `npx`

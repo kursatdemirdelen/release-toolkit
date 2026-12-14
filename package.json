@@ -1,10 +1,13 @@
 {
   "name": "@kursatdemirdelen/release-toolkit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Release-note PDFs from JSON, Claude Code release skills and small dev helpers.",
   "keywords": ["release-notes", "pdf", "changelog", "claude-code", "skills", "playwright"],
   "license": "MIT",
   "author": "Kürşat Demirdelen",
+  "repository": { "type": "git", "url": "git+https://github.com/kursatdemirdelen/release-toolkit.git" },
+  "homepage": "https://github.com/kursatdemirdelen/release-toolkit#readme",
+  "bugs": { "url": "https://github.com/kursatdemirdelen/release-toolkit/issues" },
   "type": "module",
   "bin": {
     "release-toolkit": "bin/release-toolkit.mjs"

@@ -31,8 +31,8 @@ Requires Node.js 22.2 or newer.
 
 ```bash
 npm install --save-dev @kursatdemirdelen/release-toolkit
-npx playwright install chromium                          # once, for PDF and screenshots
-npx @kursatdemirdelen/release-toolkit init --lang en                       # skills, release-toolkit.config.json, .gitignore entry
+npx playwright install chromium  # once, for PDF and screenshots
+npx @kursatdemirdelen/release-toolkit init --lang en  # skills, release-toolkit.config.json, .gitignore entry
 ```
 
 Write `docs/releases/1.0.0.json` (copy [`examples/en/releases/1.2.0.json`](examples/en/releases/1.2.0.json)), then:
