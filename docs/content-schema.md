@@ -17,7 +17,7 @@ Each release is one JSON file: `<releases.dir>/<version>.json` (default `docs/re
 | `footerRight` | text | Right side of the page footer, e.g. `"Web 1.2.0 · Mobile 1.2.0"` |
 | `labels` | object, optional | Overrides single locale strings for this release only |
 
-`npx @kursatdemirdelen/release-toolkit validate 1.2.0` checks a file without rendering it.
+`npx @kursatdemirdelen/release-toolkit validate 1.2.0` checks a file without rendering it. Unknown fields are reported as errors, so a typo cannot silently drop a section.
 
 ## Writing tips
 
@@ -28,6 +28,8 @@ Write in the readers' language: screen names and benefits, no jargon, no commit 
 `locale` in `release-toolkit.config.json` (or `--locale`) picks the fixed texts of the PDF (section titles, footer, badge). Built in: `en`, `tr`. For another language copy [`src/pdf/locales/en.json`](../src/pdf/locales/en.json), translate the values, and pass its path (`"locale": "locales/de.json"`). Missing keys fall back to English; unknown keys are rejected. `{version}` and `{brand}` placeholders must stay.
 
 ## Theme
+
+Unknown keys in `release-toolkit.config.json` are errors.
 
 | Config key | Effect |
 |---|---|

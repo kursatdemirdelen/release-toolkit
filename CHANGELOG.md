@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Breaking:** unknown keys in the config and unknown fields in release files are errors instead of being ignored
+- `validate` and `pdf` show their usage when the version is missing; `pdf` also accepts `--lang`
+- CI runs on Linux, Windows and macOS
 - Optional `brand.logo` (PNG or SVG) on the PDF cover
 - `init` writes a sample `1.0.0.json` when the project has no release notes yet
 - `init` prints the next steps (thanks @anushkasingh-commits)
