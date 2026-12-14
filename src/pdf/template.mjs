@@ -1,7 +1,7 @@
 // HTML template for the release-note PDF. Pure functions: content JSON + config + locale -> HTML.
 // Turning HTML into a PDF happens in render.mjs (Playwright). Design lives here, content in JSON.
 import { DEFAULT_CONFIG } from './config.mjs';
-import { fill, loadLocale } from './locales.mjs';
+import { fill, loadLocale, LOCALE_KEYS } from './locales.mjs';
 
 const AUDIENCE_ICONS = ['▣', '◉', '⛨'];
 const AUTO_STATS = ['features', 'improvements', 'fixes'];
@@ -16,10 +16,35 @@ export const escapeHtml = (value) =>
 const isNonEmptyString = (value) => typeof value === 'string' && value.trim() !== '';
 const isNonEmptyArray = (value) => Array.isArray(value) && value.length > 0;
 
-/** Collects missing or wrong fields; an empty array means the content is valid. */
+const FIELDS = ['version', 'date', 'subtitle', 'title', 'lead', 'footerRight', 'stats', 'audiences', 'features', 'improvements', 'fixes', 'next', 'rollout', 'labels'];
+const ITEM_FIELDS = {
+  stats: ['label', 'value', 'auto'],
+  audiences: ['title', 'items'],
+  features: ['title', 'description', 'bullets', 'tag'],
+  improvements: ['text', 'note'],
+  fixes: ['text', 'note'],
+};
+
+/** A misspelled optional field would otherwise drop out of the PDF without a word. */
+const unknownFields = (data) => {
+  const check = (value, known, prefix) =>
+    Object.keys(value && typeof value === 'object' ? value : {})
+      .filter((key) => !known.includes(key))
+      .map((key) => `unknown field "${prefix}${key}"`);
+  return [
+    ...check(data, FIELDS, ''),
+    ...Object.entries(ITEM_FIELDS).flatMap(([list, known]) =>
+      (Array.isArray(data[list]) ? data[list] : []).flatMap((item, i) => check(item, known, `${list}[${i}].`)),
+    ),
+    ...check(data.next, ['label', 'title', 'text'], 'next.'),
+    ...check(data.labels, LOCALE_KEYS, 'labels.'),
+  ];
+};
+
+/** Collects missing, wrong or unknown fields; an empty array means the content is valid. */
 export const validateRelease = (data) => {
-  const errors = [];
   if (!data || typeof data !== 'object') return ['Release data must be an object'];
+  const errors = unknownFields(data);
 
   for (const key of ['version', 'date', 'subtitle', 'title', 'lead', 'footerRight']) {
     if (!isNonEmptyString(data[key])) errors.push(`"${key}" must not be empty`);

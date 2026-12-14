@@ -55,6 +55,13 @@ export const mergeConfig = (base, override) => {
   return out;
 };
 
+/** Keys in `user` that the defaults do not have; a misspelled key would otherwise be ignored silently. */
+const unknownKeys = (user, base, prefix = '') =>
+  Object.entries(user ?? {}).flatMap(([key, value]) => {
+    if (!Object.hasOwn(base, key)) return [`Unknown config key "${prefix}${key}"`];
+    return isPlainObject(value) && isPlainObject(base[key]) ? unknownKeys(value, base[key], `${prefix}${key}.`) : [];
+  });
+
 const HEX_COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 // Anything that could break out of a CSS declaration is rejected.
 const UNSAFE_CSS = /[;{}<>\\]/;
@@ -97,8 +104,9 @@ export const loadConfig = ({ cwd = process.cwd(), path } = {}) => {
   } else if (path) {
     throw new Error(`Config file not found: ${file}`);
   }
-  const config = mergeConfig(DEFAULT_CONFIG, user);
-  const errors = validateConfig(config);
+  const settings = Object.fromEntries(Object.entries(user ?? {}).filter(([key]) => key !== '$schema'));
+  const config = mergeConfig(DEFAULT_CONFIG, settings);
+  const errors = [...unknownKeys(settings, DEFAULT_CONFIG), ...validateConfig(config)];
   if (errors.length) throw new Error(`Invalid config:\n- ${errors.join('\n- ')}`);
   return config;
 };

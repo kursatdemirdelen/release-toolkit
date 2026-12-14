@@ -18,6 +18,7 @@ Usage:
   release-toolkit --version, -v
       Print the installed version.
   release-toolkit pdf <version> [--locale en|tr|file] [--config file] [--out file]
+      (--lang works as another name for --locale)
       Build <releases.dir>/<version>.json into an A4 PDF.
   release-toolkit validate <version> [--config file]
       Check the content file without rendering.
@@ -38,10 +39,11 @@ export const main = async (argv) => {
       console.log(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version);
       return;
     case 'pdf': {
-      const { positionals, flags } = parseArgs(rest, { values: ['locale', 'config', 'out'] });
+      const { positionals, flags } = parseArgs(rest, { values: ['locale', 'lang', 'config', 'out'] });
+      if (!positionals[0]) throw new Error('Usage: release-toolkit pdf <version> [--locale en|tr|file] [--config file] [--out file]');
       const file = await buildReleasePdf(positionals[0], {
         configPath: /** @type {string | undefined} */ (flags.config),
-        locale: /** @type {string | undefined} */ (flags.locale),
+        locale: /** @type {string | undefined} */ (flags.locale ?? flags.lang),
         outFile: /** @type {string | undefined} */ (flags.out),
       });
       console.log(`PDF ready: ${displayPath(file)}`);
@@ -49,6 +51,7 @@ export const main = async (argv) => {
     }
     case 'validate': {
       const { positionals, flags } = parseArgs(rest, { values: ['config'] });
+      if (!positionals[0]) throw new Error('Usage: release-toolkit validate <version> [--config file]');
       const config = loadConfig({ path: /** @type {string | undefined} */ (flags.config) });
       const { source } = readReleaseContent(positionals[0], { config, cwd: process.cwd() });
       console.log(`OK: ${displayPath(source)}`);
