@@ -55,6 +55,11 @@ export const main = async (argv) => {
       });
       written.forEach((file) => console.log(`wrote   ${displayPath(file)}`));
       skipped.forEach((file) => console.log(`exists  ${displayPath(file)} (use --force to overwrite)`));
+      console.log('\nNext steps:');
+      console.log('  1. Install Chromium: npx playwright install chromium');
+      console.log('  2. Write your release notes to docs/releases/1.0.0.json');
+      console.log('  3. Validate: npx @kursatdemirdelen/release-toolkit validate 1.0.0');
+      console.log('  4. Build the PDF: npx @kursatdemirdelen/release-toolkit pdf 1.0.0');
       return;
     }
     case 'shot': {

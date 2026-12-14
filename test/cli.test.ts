@@ -1,3 +1,5 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { displayPath, HELP, main } from '../src/cli.mjs';
@@ -30,5 +32,28 @@ describe('main', () => {
 
   it('requires a path and a label for shot', async () => {
     await expect(main(['shot', '/only-path'])).rejects.toThrow(/Usage: release-toolkit shot/);
+  });
+
+  it('prints init next steps after the generated file list', async () => {
+    const cwd = process.cwd();
+    const dir = mkdtempSync(join(tmpdir(), 'release-toolkit-init-'));
+    const originalLog = console.log;
+    const lines: string[] = [];
+    try {
+      process.chdir(dir);
+      console.log = (...args) => lines.push(args.join(' '));
+      await main(['init']);
+    } finally {
+      console.log = originalLog;
+      process.chdir(cwd);
+      rmSync(dir, { recursive: true, force: true });
+    }
+
+    const output = lines.join('\n');
+    expect(output.indexOf('Next steps:')).toBeGreaterThan(output.lastIndexOf('wrote   '));
+    expect(output).toContain('npx playwright install chromium');
+    expect(output).toContain('docs/releases/1.0.0.json');
+    expect(output).toContain('npx @kursatdemirdelen/release-toolkit validate 1.0.0');
+    expect(output).toContain('npx @kursatdemirdelen/release-toolkit pdf 1.0.0');
   });
 });
