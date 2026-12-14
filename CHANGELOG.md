@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - **Breaking:** unknown keys in the config and unknown fields in release files are errors instead of being ignored
 - `validate` and `pdf` show their usage when the version is missing; `pdf` also accepts `--lang`
