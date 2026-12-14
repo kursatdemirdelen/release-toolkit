@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { parseArgs } from './args.mjs';
 import { initProject } from './init.mjs';
@@ -14,6 +15,8 @@ export const displayPath = (file, cwd = process.cwd()) => {
 export const HELP = `release-toolkit
 
 Usage:
+  release-toolkit --version, -v
+      Print the installed version.
   release-toolkit pdf <version> [--locale en|tr|file] [--config file] [--out file]
       Build <releases.dir>/<version>.json into an A4 PDF.
   release-toolkit validate <version> [--config file]
@@ -29,6 +32,10 @@ Usage:
 export const main = async (argv) => {
   const [command, ...rest] = argv;
   switch (command) {
+    case '--version':
+    case '-v':
+      console.log(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version);
+      return;
     case 'pdf': {
       const { positionals, flags } = parseArgs(rest, { values: ['locale', 'config', 'out'] });
       const file = await buildReleasePdf(positionals[0], {

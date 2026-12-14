@@ -1,3 +1,7 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { displayPath, HELP, main } from '../src/cli.mjs';
@@ -20,6 +24,17 @@ describe('displayPath', () => {
 });
 
 describe('main', () => {
+  it.each(['--version', '-v'])('prints the package version with %s', (flag) => {
+    const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+    const bin = fileURLToPath(new URL('../bin/release-toolkit.mjs', import.meta.url));
+    const stdout = execFileSync(process.execPath, [bin, flag], { cwd: tmpdir(), encoding: 'utf8' });
+    expect(stdout.trim()).toBe(pkg.version);
+  });
+
+  it('documents both version flags in help', () => {
+    expect(HELP).toContain('release-toolkit --version, -v');
+  });
+
   it('rejects unknown commands with the help text', async () => {
     await expect(main(['nope'])).rejects.toThrow(/Unknown command "nope"[\s\S]*Usage:/);
   });
