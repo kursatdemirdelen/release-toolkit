@@ -22,7 +22,8 @@ Usage:
   release-toolkit validate <version> [--config file]
       Check the content file without rendering.
   release-toolkit init [--lang en|tr] [--skills-dir dir] [--force]
-      Copy the Claude Code skills into .claude/skills and write release-toolkit.config.json.
+      Copy the Claude Code skills into .claude/skills, write release-toolkit.config.json
+      and, when there are no release notes yet, a sample 1.0.0.json.
   release-toolkit shot <path> <label> [--base-url url] [--storage-state file] [--mobile] [--full]
                        [--out-dir dir] [--channel chrome] [--login-path /login]
       Take a before/after screenshot of a running app.
@@ -55,7 +56,7 @@ export const main = async (argv) => {
     }
     case 'init': {
       const { flags } = parseArgs(rest, { booleans: ['force'], values: ['lang', 'skills-dir'] });
-      const { written, skipped } = initProject({
+      const { written, skipped, sample } = initProject({
         lang: /** @type {string | undefined} */ (flags.lang),
         skillsDir: /** @type {string | undefined} */ (flags['skills-dir']),
         force: Boolean(flags.force),
@@ -64,7 +65,7 @@ export const main = async (argv) => {
       skipped.forEach((file) => console.log(`exists  ${displayPath(file)} (use --force to overwrite)`));
       console.log('\nNext steps:');
       console.log('  1. Install Chromium: npx playwright install chromium');
-      console.log('  2. Write your release notes to docs/releases/1.0.0.json');
+      console.log(sample ? `  2. Edit the sample release notes in ${displayPath(sample)}` : '  2. Write your release notes as <version>.json in your releases folder');
       console.log('  3. Validate: npx @kursatdemirdelen/release-toolkit validate 1.0.0');
       console.log('  4. Build the PDF: npx @kursatdemirdelen/release-toolkit pdf 1.0.0');
       return;

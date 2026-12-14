@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `init` writes a sample `1.0.0.json` when the project has no release notes yet
+- `init` prints the next steps (thanks @anushkasingh-commits)
+- `--version` / `-v` flag (thanks @ashenthefox)
+
 ## 0.1.2
 
 - npm page links to the repository, homepage and issue tracker
