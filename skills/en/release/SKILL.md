@@ -47,6 +47,6 @@ Call the dev branch `DEV` and the main branch `MAIN` below.
 
 1. `gh pr list --base MAIN --head DEV --state merged --limit 1` and `git fetch -q origin --tags`. If the release PR is not merged, stop.
 2. Tag the tip of `origin/MAIN` with an annotated tag named by `git.tagFormat`: `git tag -a <tag> origin/MAIN -m "Release X.Y.Z"`. Stop if the tag exists. Ask for approval, then `git push origin <tag>`.
-3. `gh release create <tag> --verify-tag --title <tag> --notes-file <notes from the PR>`.
+3. Write the release text with `npx @kursatdemirdelen/release-toolkit notes X.Y.Z --out <file>` (from the same JSON as the PDF), then `gh release create <tag> --verify-tag --title <tag> --notes-file <file>`.
 4. Run the `/sync-branches` steps so MAIN and DEV are aligned.
 5. **Report.** Tag, Release link, required version of the other repository (if any). Deployment is not part of this command; remind the user.

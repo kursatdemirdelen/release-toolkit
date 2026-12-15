@@ -40,7 +40,7 @@ describe('main', () => {
   });
 
   it('lists every command in the help', () => {
-    for (const command of ['pdf', 'validate', 'init', 'shot']) expect(HELP).toContain(`release-toolkit ${command}`);
+    for (const command of ['pdf', 'notes', 'validate', 'init', 'shot']) expect(HELP).toContain(`release-toolkit ${command}`);
   });
 
   it('requires a path and a label for shot', async () => {

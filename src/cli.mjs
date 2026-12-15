@@ -1,8 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { parseArgs } from './args.mjs';
 import { initProject } from './init.mjs';
+import { renderReleaseMarkdown } from './markdown.mjs';
 import { loadConfig } from './pdf/config.mjs';
+import { loadLocale } from './pdf/locales.mjs';
 import { buildReleasePdf, readReleaseContent } from './pdf/render.mjs';
 import { takeScreenshot } from './shot/ui-shot.mjs';
 
@@ -20,6 +22,8 @@ Usage:
   release-toolkit pdf <version> [--locale en|tr|file] [--config file] [--out file]
       (--lang works as another name for --locale)
       Build <releases.dir>/<version>.json into an A4 PDF.
+  release-toolkit notes <version> [--locale en|tr|file] [--config file] [--out file]
+      Print the release notes as Markdown (for a GitHub Release or a changelog), or write them to a file.
   release-toolkit validate <version> [--config file]
       Check the content file without rendering.
   release-toolkit init [--lang en|tr] [--skills-dir dir] [--force]
@@ -47,6 +51,21 @@ export const main = async (argv) => {
         outFile: /** @type {string | undefined} */ (flags.out),
       });
       console.log(`PDF ready: ${displayPath(file)}`);
+      return;
+    }
+    case 'notes': {
+      const { positionals, flags } = parseArgs(rest, { values: ['locale', 'lang', 'config', 'out'] });
+      if (!positionals[0]) throw new Error('Usage: release-toolkit notes <version> [--locale en|tr|file] [--config file] [--out file]');
+      const config = loadConfig({ path: /** @type {string | undefined} */ (flags.config) });
+      const { data } = readReleaseContent(positionals[0], { config, cwd: process.cwd() });
+      const locale = loadLocale(/** @type {string | undefined} */ (flags.locale ?? flags.lang) ?? config.locale);
+      const markdown = renderReleaseMarkdown(data, { locale });
+      if (flags.out) {
+        writeFileSync(/** @type {string} */ (flags.out), markdown);
+        console.log(`Notes ready: ${displayPath(/** @type {string} */ (flags.out))}`);
+      } else {
+        process.stdout.write(markdown);
+      }
       return;
     }
     case 'validate': {

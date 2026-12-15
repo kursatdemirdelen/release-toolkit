@@ -47,6 +47,6 @@ Aşağıda geliştirme dalına `DEV`, ana dala `MAIN` denir.
 
 1. `gh pr list --base MAIN --head DEV --state merged --limit 1` ve `git fetch -q origin --tags`. Sürüm PR'ı birleşmemişse dur.
 2. `origin/MAIN` ucuna, `git.tagFormat` ile adlandırılmış açıklamalı etiket: `git tag -a <etiket> origin/MAIN -m "Sürüm X.Y.Z"`. Etiket varsa dur. Onay al, sonra `git push origin <etiket>`.
-3. `gh release create <etiket> --verify-tag --title <etiket> --notes-file <PR'daki notlar>`.
+3. Sürüm metnini PDF ile aynı JSON'dan `npx @kursatdemirdelen/release-toolkit notes X.Y.Z --out <dosya>` ile üret, sonra `gh release create <etiket> --verify-tag --title <etiket> --notes-file <dosya>`.
 4. `/sync-branches` adımlarını uygula (MAIN ve DEV hizalı).
 5. **Rapor.** Etiket, Release bağlantısı, gereken diğer repo sürümü (varsa). Yayına alma (deploy) bu komutun işi değil; kullanıcıya hatırlat.

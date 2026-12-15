@@ -5,13 +5,14 @@
 
 ![init, validate and pdf in a terminal](docs/images/demo.gif)
 
-Release-note PDFs from JSON, Claude Code skills for a dev → main release flow, and a few small dev helpers. Project-independent, configured with one JSON file.
+Release-note PDFs from JSON, Markdown for GitHub Releases from the same file, and Claude Code skills for a dev → main release flow. Project-independent, configured with one JSON file.
 
 | Part | What you get |
 |---|---|
 | **Release-note PDF** | A4 PDF from a JSON file: cover with stats, "who benefits" cards, numbered features, improvements, fixes, what is next. English and Turkish built in, any language via a locale file; brand colors, name and font are configurable |
 | **Claude Code skills** | `/release` (prepare → PR → tag → GitHub Release), `/sync-branches` (align main and dev after a merge), `/ship-dev` (verify, commit, push). English and Turkish variants, driven by the same config |
-| **Helpers** | `shot` (before/after UI screenshots of a running app) and small dependency-free building blocks for local seed scripts (idempotent by-name matching, Mailpit token reader, local-only guard, delete-or-archive cleanup, minimal PDF and DOCX fixtures) |
+| **Release text** | `notes` turns the same JSON into Markdown for a GitHub Release or a changelog |
+| **Screenshots** | `shot` takes before/after screenshots of a running app |
 
 ## Preview
 
@@ -41,6 +42,7 @@ npx @kursatdemirdelen/release-toolkit init --lang en  # skills, config, sample r
 npx @kursatdemirdelen/release-toolkit validate 1.0.0
 npx @kursatdemirdelen/release-toolkit pdf 1.0.0            # -> .release-toolkit/<Brand>-Release-1.0.0.pdf
 npx @kursatdemirdelen/release-toolkit pdf 1.0.0 --locale tr
+npx @kursatdemirdelen/release-toolkit notes 1.0.0          # Markdown for a GitHub Release or changelog
 ```
 
 Try the bundled examples without installing anything into a project:
@@ -108,10 +110,6 @@ npx @kursatdemirdelen/release-toolkit shot / before --mobile --storage-state aut
 ```
 
 Output: `.release-toolkit/shots/<route>-<label>.png`. Options: `--full` (full page), `--mobile` (390 px, 2x), `--storage-state` (Playwright session file), `--login-path` (fail clearly when redirected to the login page), `--channel chrome` (use installed Chrome).
-
-## Helpers
-
-Importable from `@kursatdemirdelen/release-toolkit/src/helpers/*.mjs`: `idempotent` (`ensureByName`, `findByName`, `withPrefix`), `local-guard` (`assertLocalTarget`), `cleanup` (`removeOrArchive`), `mailpit` (`waitForToken`, `extractToken`, `assertMailpitUp`), `pdf` (`minimalPdf`) and `docx` (`minimalDocx`).
 
 ## Development
 

@@ -17,7 +17,7 @@ Each release is one JSON file: `<releases.dir>/<version>.json` (default `docs/re
 | `footerRight` | text | Right side of the page footer, e.g. `"Web 1.2.0 · Mobile 1.2.0"` |
 | `labels` | object, optional | Overrides single locale strings for this release only |
 
-`npx @kursatdemirdelen/release-toolkit validate 1.2.0` checks a file without rendering it. Unknown fields are reported as errors, so a typo cannot silently drop a section.
+`npx @kursatdemirdelen/release-toolkit notes 1.2.0` prints the same content as Markdown (lead, features, improvements, fixes, what is next; the audience cards and rollout order stay in the PDF). `npx @kursatdemirdelen/release-toolkit validate 1.2.0` checks a file without rendering it. Unknown fields are reported as errors, so a typo cannot silently drop a section.
 
 ## Writing tips
 
