@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- New `notes <version>` command: Markdown for a GitHub Release or changelog from the same JSON as the PDF; `/release publish` uses it
+- **Breaking:** the dev helpers (`src/helpers/*`: seed utilities, Mailpit token reader, minimal PDF and DOCX generators) are removed; the project focuses on release notes
+
 ## 0.2.0
 
 - **Breaking:** unknown keys in the config and unknown fields in release files are errors instead of being ignored
