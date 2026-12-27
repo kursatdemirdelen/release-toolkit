@@ -1,0 +1,18 @@
+{
+  "htmlLang": "de",
+  "releaseChip": "Version {version}",
+  "audiencesEyebrow": "Wer profitiert",
+  "audiencesTitle": "Was sich für die einzelnen Gruppen ändert",
+  "featuresEyebrow": "Neue Funktionen",
+  "featuresTitle": "Das ist neu in dieser Version",
+  "listsEyebrow": "Verbesserungen und Fehlerbehebungen",
+  "listsTitle": "Einfacher und zuverlässiger",
+  "improvements": "Verbesserungen",
+  "fixes": "Fehlerbehebungen",
+  "nextEyebrow": "Ausblick",
+  "nextTitle": "Nächste Version und Reihenfolge der Einführung",
+  "rolloutEyebrow": "Reihenfolge der Einführung",
+  "rolloutTitle": "So läuft die Einführung ab",
+  "footerLeft": "{brand} · Hinweise zu Version {version}",
+  "titleTag": "{brand} – Version {version}"
+}

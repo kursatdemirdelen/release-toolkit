@@ -25,7 +25,7 @@ Write in the readers' language: screen names and benefits, no jargon, no commit 
 
 ## Locales
 
-`locale` in `release-toolkit.config.json` (or `--locale`) picks the fixed texts of the PDF (section titles, footer, badge). Built in: `en`, `tr`. For another language copy [`src/pdf/locales/en.json`](../src/pdf/locales/en.json), translate the values, and pass its path (`"locale": "locales/de.json"`). Missing keys fall back to English; unknown keys are rejected. `{version}` and `{brand}` placeholders must stay.
+`locale` in `release-toolkit.config.json` (or `--locale`) picks the fixed texts of the PDF (section titles, footer, badge). Built in: `en`, `tr`, `de`. For another language copy [`src/pdf/locales/en.json`](../src/pdf/locales/en.json), translate the values, and pass its path (`"locale": "locales/fr.json"`). Missing keys fall back to English; unknown keys are rejected. `{version}` and `{brand}` placeholders must stay.
 
 ## Theme
 

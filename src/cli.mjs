@@ -19,10 +19,10 @@ export const HELP = `release-toolkit
 Usage:
   release-toolkit --version, -v
       Print the installed version.
-  release-toolkit pdf <version> [--locale en|tr|file] [--config file] [--out file]
+  release-toolkit pdf <version> [--locale en|tr|de|file] [--config file] [--out file]
       (--lang works as another name for --locale)
       Build <releases.dir>/<version>.json into an A4 PDF.
-  release-toolkit notes <version> [--locale en|tr|file] [--config file] [--out file]
+  release-toolkit notes <version> [--locale en|tr|de|file] [--config file] [--out file]
       Print the release notes as Markdown (for a GitHub Release or a changelog), or write them to a file.
   release-toolkit validate <version> [--config file]
       Check the content file without rendering.
@@ -44,7 +44,7 @@ export const main = async (argv) => {
       return;
     case 'pdf': {
       const { positionals, flags } = parseArgs(rest, { values: ['locale', 'lang', 'config', 'out'] });
-      if (!positionals[0]) throw new Error('Usage: release-toolkit pdf <version> [--locale en|tr|file] [--config file] [--out file]');
+      if (!positionals[0]) throw new Error('Usage: release-toolkit pdf <version> [--locale en|tr|de|file] [--config file] [--out file]');
       const file = await buildReleasePdf(positionals[0], {
         configPath: /** @type {string | undefined} */ (flags.config),
         locale: /** @type {string | undefined} */ (flags.locale ?? flags.lang),
@@ -55,7 +55,7 @@ export const main = async (argv) => {
     }
     case 'notes': {
       const { positionals, flags } = parseArgs(rest, { values: ['locale', 'lang', 'config', 'out'] });
-      if (!positionals[0]) throw new Error('Usage: release-toolkit notes <version> [--locale en|tr|file] [--config file] [--out file]');
+      if (!positionals[0]) throw new Error('Usage: release-toolkit notes <version> [--locale en|tr|de|file] [--config file] [--out file]');
       const config = loadConfig({ path: /** @type {string | undefined} */ (flags.config) });
       const { data } = readReleaseContent(positionals[0], { config, cwd: process.cwd() });
       const locale = loadLocale(/** @type {string | undefined} */ (flags.locale ?? flags.lang) ?? config.locale);

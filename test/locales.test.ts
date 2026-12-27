@@ -14,8 +14,10 @@ describe('built-in locales', () => {
   it('keeps the same placeholders in every locale', () => {
     const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
     const en = loadLocale('en');
-    const tr = loadLocale('tr');
-    for (const key of LOCALE_KEYS) expect(placeholders(tr[key]), key).toBe(placeholders(en[key]));
+    for (const code of BUILT_IN_LOCALES) {
+      const locale = loadLocale(code);
+      for (const key of LOCALE_KEYS) expect(placeholders(locale[key]), `${code}.${key}`).toBe(placeholders(en[key]));
+    }
   });
 });
 

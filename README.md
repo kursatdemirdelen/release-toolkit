@@ -12,7 +12,7 @@ Claude Code skills for a dev → main release flow (prepare, PR, tag, GitHub Rel
 | Part | What you get |
 |---|---|
 | **Claude Code skills** | `/release` (prepare → PR → tag → GitHub Release), `/sync-branches` (align main and dev after a merge), `/ship-dev` (verify, commit, push). English and Turkish variants, driven by the same config |
-| **Release-note PDF** | A4 PDF from a JSON file: cover with stats, "who benefits" cards, numbered features, improvements, fixes, what is next. English and Turkish built in, any language via a locale file; brand colors, name and font are configurable |
+| **Release-note PDF** | A4 PDF from a JSON file: cover with stats, "who benefits" cards, numbered features, improvements, fixes, what is next. English, Turkish and German built in, any language via a locale file; brand colors, name and font are configurable |
 | **Release text** | `notes` turns the same JSON into Markdown for a GitHub Release or a changelog |
 | **Screenshots** | `shot` takes before/after screenshots of a running app |
 
