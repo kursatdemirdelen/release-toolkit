@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- README, npm description and keywords lead with the Claude Code release skills; no code changes
+- Demo GIF and social preview image show the `/release` flow
+
 ## 0.3.0
 
 - New `notes <version>` command: Markdown for a GitHub Release or changelog from the same JSON as the PDF; `/release publish` uses it

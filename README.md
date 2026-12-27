@@ -5,14 +5,14 @@
 [![license](https://img.shields.io/npm/l/@kursatdemirdelen/release-toolkit)](LICENSE)
  
 
-![init, validate and pdf in a terminal](docs/images/demo.gif)
+![init in a terminal, then the steps of /release prepare and /release publish](docs/images/demo.gif)
 
-Release-note PDFs from JSON, Markdown for GitHub Releases from the same file, and Claude Code skills for a dev → main release flow. Project-independent, configured with one JSON file.
+Claude Code skills for a dev → main release flow (prepare, PR, tag, GitHub Release), plus release-note PDFs and GitHub release text from one JSON file. `/release` stops for your approval before the release commit, the PR and the tag; you merge the PR yourself. Project-independent, configured with `release-toolkit.config.json`.
 
 | Part | What you get |
 |---|---|
-| **Release-note PDF** | A4 PDF from a JSON file: cover with stats, "who benefits" cards, numbered features, improvements, fixes, what is next. English and Turkish built in, any language via a locale file; brand colors, name and font are configurable |
 | **Claude Code skills** | `/release` (prepare → PR → tag → GitHub Release), `/sync-branches` (align main and dev after a merge), `/ship-dev` (verify, commit, push). English and Turkish variants, driven by the same config |
+| **Release-note PDF** | A4 PDF from a JSON file: cover with stats, "who benefits" cards, numbered features, improvements, fixes, what is next. English and Turkish built in, any language via a locale file; brand colors, name and font are configurable |
 | **Release text** | `notes` turns the same JSON into Markdown for a GitHub Release or a changelog |
 | **Screenshots** | `shot` takes before/after screenshots of a running app |
 
