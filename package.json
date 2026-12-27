@@ -1,18 +1,39 @@
 {
   "name": "@kursatdemirdelen/release-toolkit",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Claude Code skills for a dev → main release flow (prepare, PR, tag, GitHub Release), plus release-note PDFs and GitHub release text from one JSON file.",
-  "keywords": ["release-notes", "pdf", "changelog", "claude-code", "skills", "playwright", "claude-code-skills", "release-automation", "cli"],
+  "keywords": [
+    "release-notes",
+    "pdf",
+    "changelog",
+    "claude-code",
+    "skills",
+    "playwright",
+    "claude-code-skills",
+    "release-automation",
+    "cli"
+  ],
   "license": "MIT",
   "author": "Kürşat Demirdelen",
-  "repository": { "type": "git", "url": "git+https://github.com/kursatdemirdelen/release-toolkit.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kursatdemirdelen/release-toolkit.git"
+  },
   "homepage": "https://github.com/kursatdemirdelen/release-toolkit#readme",
-  "bugs": { "url": "https://github.com/kursatdemirdelen/release-toolkit/issues" },
+  "bugs": {
+    "url": "https://github.com/kursatdemirdelen/release-toolkit/issues"
+  },
   "type": "module",
   "bin": {
     "release-toolkit": "bin/release-toolkit.mjs"
   },
-  "files": ["bin", "src", "skills", "examples", "docs/content-schema.md"],
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "examples",
+    "docs/content-schema.md"
+  ],
   "engines": {
     "node": ">=22.2"
   },
