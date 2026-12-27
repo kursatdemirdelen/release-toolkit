@@ -1,7 +1,9 @@
 # release-toolkit
 
-[![CI](https://github.com/kursatdemirdelen/release-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/kursatdemirdelen/release-toolkit/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/@kursatdemirdelen/release-toolkit)](https://www.npmjs.com/package/@kursatdemirdelen/release-toolkit)
+[![downloads](https://img.shields.io/npm/dm/@kursatdemirdelen/release-toolkit)](https://www.npmjs.com/package/@kursatdemirdelen/release-toolkit)
+[![license](https://img.shields.io/npm/l/@kursatdemirdelen/release-toolkit)](LICENSE)
+ 
 
 ![init, validate and pdf in a terminal](docs/images/demo.gif)
 
