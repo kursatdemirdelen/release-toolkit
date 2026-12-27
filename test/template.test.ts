@@ -137,6 +137,14 @@ describe('renderReleaseHtml', () => {
     expect(html).not.toContain('Who benefits');
   });
 
+  it('uses German labels and the release version for the built-in de locale', () => {
+    const html = renderReleaseHtml(baseRelease(), { locale: loadLocale('de') });
+    expect(html).toContain('<html lang="de">');
+    expect(html).toContain('Version 9.9.9');
+    expect(html).toContain('Wer profitiert');
+    expect(html).not.toContain('Who benefits');
+  });
+
   it('lets the content override single labels', () => {
     const html = renderReleaseHtml({ ...baseRelease(), labels: { fixes: 'Bug fixes' } });
     expect(html).toContain('Bug fixes');
